@@ -1,0 +1,14 @@
+{
+  "name": "nn-architectures-timeline",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 src/build.py && node src/render.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/space-grotesk": "^5.0.0",
+    "playwright": "^1.40.0"
+  }
+}

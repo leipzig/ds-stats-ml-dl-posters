@@ -1,0 +1,672 @@
+# Edit this file, then run `make` (or `python src/build.py`) to rebuild the poster.
+title: Neural Network Architectures & the Road to LLMs
+byline: Jeremy Leipzig, PhD
+eyebrow: A timeline · 1958 to 2026 · log-time scale
+intro: >-
+  What each architecture does, when it appeared and what it is used for, plus the ideas and models that
+  turned Transformers into LLMs. Each card’s left edge sits at its date. The time axis is log-scaled and
+  stretched where events cluster, so busy years get more room.
+milestones:
+- date: 2012-09
+  label: AlexNet
+- date: 2017-06
+  label: Transformer
+- date: 2020-05
+  label: GPT-3
+- date: 2022-11
+  label: ChatGPT
+- date: 2024-09
+  label: Reasoning
+eras:
+- from: 1956
+  to: 2012
+  label: Early ideas
+  color: '#ECEAE3'
+- from: 2012
+  to: 2017
+  label: Deep learning
+  color: '#E3E8EF'
+- from: 2017
+  to: 2026.95
+  label: Transformers & LLMs
+  color: '#ECE6F5'
+sources:
+  mle-flashcards:
+    mark: †
+    credit: >-
+      Definition adapted from the MLE-Flashcards deck by b7leung (github.com/b7leung/MLE-Flashcards, GPL-3.0).
+  model-card:
+    mark: ‡
+    credit: >-
+      From the model’s published model or system card, via github.com/ivylee/model-cards-and-datasheets.
+families:
+- name: Feedforward
+  tagline: Foundations
+  color: '#1D4ED8'
+- name: Convolutional
+  tagline: Images & grids
+  color: '#0F766E'
+- name: Recurrent
+  tagline: Sequences
+  color: '#B45309'
+- name: Attention
+  tagline: Transformers & scale
+  color: '#6D28D9'
+- name: Generative
+  tagline: Making new data
+  color: '#BE185D'
+architectures:
+- name: Perceptron
+  family: Feedforward
+  date: 1958.5
+  year_label: '1958'
+  authors: Frank Rosenblatt
+  glyph: perceptron
+  does: >-
+    Multiplies inputs by learned weights, sums them, and fires if the total passes a threshold. Learns
+    one straight-line boundary.
+  used_for: Simple yes/no classification; the unit every later network is built from.
+- name: Multilayer perceptron
+  family: Feedforward
+  date: 1986.8
+  year_label: '1986'
+  authors: Rumelhart, Hinton & Williams
+  glyph: mlp
+  does: >-
+    Layers of neurons turn inputs into an internal feature representation that is linearly separable,
+    then a linear (softmax) classifier sits on top. One wide enough hidden layer can approximate any function.
+  used_for: Tabular prediction, classifier heads, and the feed-forward block inside every Transformer.
+  source: mle-flashcards
+- name: CNN (LeNet / AlexNet)
+  family: Convolutional
+  date: 1989.5
+  year_label: 1989 / 2012
+  authors: LeCun · Krizhevsky, Sutskever & Hinton
+  glyph: cnn
+  does: >-
+    Each filter shares its weights across positions and is slid across the image, which makes convnets
+    translationally invariant; filter size sets the receptive field.
+  used_for: >-
+    Image recognition. LeNet read bank checks; AlexNet’s 2012 ImageNet win started the deep-learning boom.
+  source: mle-flashcards
+- name: ResNet
+  family: Convolutional
+  date: 2015-12
+  year_label: '2015'
+  authors: He et al., Microsoft Research
+  glyph: resnet
+  does: >-
+    Skip connections let gradients flow straight through, easing vanishing gradients; each block only
+    learns the residual relative to the identity. Deeper nets train faster.
+  used_for: >-
+    Backbone for vision, detection and segmentation; residual links are in nearly every deep model.
+  source: mle-flashcards
+- name: U-Net
+  family: Convolutional
+  date: 2015-05
+  year_label: '2015'
+  authors: Ronneberger, Fischer & Brox
+  glyph: unet
+  does: >-
+    Encoder-decoder for semantic segmentation, made symmetric with several upsampling layers; concatenated
+    skip connections recover fine detail lost in downsampling.
+  used_for: Biomedical segmentation, per-pixel prediction, the denoiser in diffusion models.
+  source: mle-flashcards
+- name: RNN (unrolled)
+  family: Recurrent
+  date: 1986.0
+  year_label: 1986 / 1990
+  authors: Jordan · Elman
+  glyph: rnn
+  does: >-
+    Handles variable-length sequences by building a hidden state over time, trained with backprop through
+    time. Long-range memory is hard: overwriting the hidden state loses information.
+  used_for: Early language models and time series.
+  source: mle-flashcards
+- name: LSTM
+  family: Recurrent
+  date: 1997.8
+  year_label: '1997'
+  authors: Hochreiter & Schmidhuber
+  glyph: lstm
+  does: >-
+    An RNN variant that fixes exploding and vanishing gradients with an internal cell state and gates
+    that decide what to forget, update and reveal.
+  used_for: >-
+    NLP, image captioning with attention, visual question answering; translation and speech before 2017.
+  source: mle-flashcards
+- name: GRU
+  family: Recurrent
+  date: 2014-06
+  year_label: '2014'
+  authors: Cho et al.
+  glyph: gru
+  does: >-
+    A popular, leaner LSTM variant with fewer gates. Studies disagree on which is better; the consensus
+    is to try both.
+  used_for: Lightweight sequence models, on-device speech, time series.
+  source: mle-flashcards
+- name: State-space models (Mamba)
+  family: Recurrent
+  date: 2023-12
+  year_label: '2023'
+  authors: Gu & Dao
+  glyph: mamba
+  does: >-
+    A recurrence whose state update depends on the input, computed with a parallel scan. Linear cost in
+    sequence length.
+  used_for: Long-context language and genomics models; hybrid attention–SSM LLMs.
+- name: Attention (Q/K/V)
+  family: Attention
+  date: 2014-09
+  year_label: '2014'
+  authors: Bahdanau, Cho & Bengio
+  glyph: attention
+  does: >-
+    Weighs the significance of each part of the input on the fly, acting as dynamic, data-dependent weights:
+    an aggregation step that lets tokens communicate.
+  used_for: Alignment in neural translation, then the core operation of Transformers.
+  source: mle-flashcards
+- name: Mixture of experts
+  family: Attention
+  date: 2017-01
+  year_label: 1991 / 2017
+  authors: Jacobs et al. · Shazeer et al.
+  glyph: moe
+  does: >-
+    A router sends each token to a few of many expert sub-networks. Parameters grow while compute per
+    token stays flat.
+  used_for: 'Scaling LLMs at fixed inference cost: Switch Transformer, Mixtral, DeepSeek-V3.'
+- name: Transformer
+  family: Attention
+  date: 2017-06
+  year_label: '2017'
+  authors: Vaswani et al., “Attention Is All You Need”
+  glyph: transformer
+  does: >-
+    Encoder-decoder with recurrence removed: inputs go in all at once, positional encodings carry order,
+    and self-attention models long-range dependencies. Trains in parallel.
+  used_for: Every modern LLM; BERT (encoder-only), GPT (decoder-only), translation.
+  source: mle-flashcards
+- name: Vision Transformer
+  family: Attention
+  date: 2020-10
+  year_label: '2020'
+  authors: Dosovitskiy et al., Google
+  glyph: vit
+  does: >-
+    Cuts an image into patches, treats each as a token, and runs a standard Transformer over them.
+  used_for: Image classification at scale; the image encoder in CLIP and multimodal LLMs.
+- name: Autoencoder
+  family: Generative
+  date: 1987.5
+  year_label: 1986 / 2006
+  authors: Rumelhart et al. · Hinton & Salakhutdinov
+  glyph: ae
+  does: >-
+    An encoder squeezes the input into a small code; a decoder rebuilds it. Trained to minimize reconstruction
+    error.
+  used_for: Compression, denoising, anomaly detection.
+- name: Variational autoencoder
+  family: Generative
+  date: 2013-12
+  year_label: '2013'
+  authors: Kingma & Welling
+  glyph: vae
+  does: >-
+    Encodes to a probability distribution, samples, then decodes. A KL penalty keeps the latent space
+    smooth enough to sample.
+  used_for: Generating and interpolating data; Stable Diffusion’s latent space; single-cell (scVI).
+- name: GAN
+  family: Generative
+  date: 2014-06
+  year_label: '2014'
+  authors: Goodfellow et al.
+  glyph: gan
+  does: >-
+    Models a distribution implicitly by learning to sample from it: a two-player game between a generator
+    and a discriminator that converges at a Nash equilibrium.
+  used_for: >-
+    Photoreal faces (StyleGAN), super-resolution, image-to-image translation (Pix2Pix, CycleGAN).
+  source: mle-flashcards
+- name: Diffusion model
+  family: Generative
+  date: 2015-03
+  year_label: 2015 / 2020
+  authors: Sohl-Dickstein et al. · Ho et al. (DDPM)
+  glyph: diffusion
+  does: >-
+    Noise is added step by step and a network learns to predict it. Sampling applies the network repeatedly,
+    iteratively refining a canvas from pure noise.
+  used_for: Text-to-image, video, audio, molecule and protein design.
+  source: mle-flashcards
+- name: Latent diffusion
+  family: Generative
+  date: 2021-12
+  year_label: 2021 / 2022
+  authors: Rombach et al. · Stable Diffusion
+  glyph: ldm
+  does: >-
+    Two stages: train an autoencoder, then train diffusion on its compact latents. Modeling only the perceptually
+    relevant signal lets modest models punch above their weight.
+  used_for: Stable Diffusion, open text-to-image and image editing.
+  source: mle-flashcards
+ideas:
+- name: word2vec
+  date: 2013-01
+  date_label: Jan 2013
+  text: Learns word vectors from context; similar words land close together.
+- name: Seq2seq
+  date: 2014-09
+  date_label: Sep 2014
+  text: Encoder–decoder RNNs map one sequence to another; neural translation.
+- name: RLHF
+  date: 2017-06
+  date_label: Jun 2017
+  text: >-
+    Fit a reward model to human preferences, then train the model with RL as it generates responses in
+    the loop (Christiano et al.).
+  source: mle-flashcards
+- name: Pretrain, then fine-tune
+  date: 2018-02
+  date_label: '2018'
+  text: 'ELMo, GPT and BERT: learn language from raw text, then adapt to tasks.'
+- name: Scaling laws
+  date: 2020-01
+  date_label: Jan 2020
+  text: Loss falls predictably with more parameters, data and compute (Kaplan et al.).
+- name: Retrieval-augmented generation
+  date: 2020-05
+  date_label: May 2020
+  text: Fetches documents at query time and conditions the answer on them.
+- name: In-context learning
+  date: 2020-08
+  date_label: '2020'
+  text: GPT-3 shows a big enough model learns a task from examples in the prompt.
+- name: LoRA
+  date: 2021-06
+  date_label: Jun 2021
+  text: >-
+    Efficient fine-tuning: inject low-rank trainable matrices and keep the rest of the model frozen.
+  source: mle-flashcards
+- name: Chain-of-thought
+  date: 2022-01
+  date_label: Jan 2022
+  text: Prompting the model to reason step by step improves multi-step answers.
+- name: Instruction tuning + RLHF
+  date: 2022-03
+  date_label: Mar 2022
+  text: 'InstructGPT: tuned to follow instructions; the recipe behind ChatGPT.'
+- name: Chinchilla scaling
+  date: 2022-04
+  date_label: Mar 2022
+  text: 'Compute-optimal training: far more tokens per parameter (DeepMind).'
+- name: FlashAttention
+  date: 2022-05
+  date_label: May 2022
+  text: IO-aware exact attention kernel; makes long contexts fast and cheap.
+- name: Constitutional AI
+  date: 2022-12
+  date_label: Dec 2022
+  text: Trains a model against written principles with AI feedback (Anthropic).
+- name: DPO
+  date: 2023-05
+  date_label: May 2023
+  text: >-
+    Offline preference tuning on preference pairs with no reward model; more stable and sample-efficient
+    than online RL.
+  source: mle-flashcards
+- name: Tool use & agents
+  date: 2023-06
+  date_label: '2023'
+  text: >-
+    ReAct: a controller runs the API calls the model writes and feeds back results, interleaving acting
+    and reasoning.
+  source: mle-flashcards
+- name: Reasoning via RL
+  date: 2024-09
+  date_label: Sep 2024
+  text: >-
+    Chain-of-thought SFT, then RL (e.g. GRPO) on query–verifier pairs teaches long reasoning (o1, R1,
+    Qwen3).
+  source: mle-flashcards
+- name: Model Context Protocol
+  date: 2024-11
+  date_label: Nov 2024
+  text: Open standard for connecting models to tools and data (Anthropic).
+- name: Decision models
+  date: 2026-09
+  date_label: Sep 2026
+  text: >-
+    Small models that score a fixed list of answers and return probabilities, not free text. Used to route
+    requests, apply guardrails and pick tools.
+labs:
+- name: OpenAI
+  color: '#0F766E'
+  logo: logos/openai.svg
+- name: Anthropic
+  color: '#B45309'
+  logo: logos/anthropic.svg
+- name: Google
+  color: '#1D4ED8'
+  logo: logos/google.svg
+- name: Meta
+  color: '#6D28D9'
+  logo: logos/meta.svg
+- name: DeepSeek
+  color: '#0E7490'
+  logo: logos/deepseek.svg
+- name: Alibaba Qwen
+  color: '#BE185D'
+  logo: logos/alibaba-qwen.svg
+- name: Mistral
+  color: '#C2410C'
+  logo: logos/mistral.svg
+- name: xAI
+  color: '#334155'
+  logo: logos/xai.svg
+- name: TypeSafe AI
+  color: '#047857'
+  monogram: TS
+  legend: Decision model (2026)
+models:
+- name: GPT-1
+  lab: OpenAI
+  date: 2018-06
+  note: decoder-only pretraining
+- name: GPT-2
+  lab: OpenAI
+  date: 2019-02
+  note: 124M–1.5B · WebText
+  source: model-card
+- name: GPT-3
+  lab: OpenAI
+  date: 2020-05
+  note: 175B · web, books, Wikipedia
+  source: model-card
+- name: Codex
+  lab: OpenAI
+  date: 2021-08
+  note: code; powers Copilot
+- name: InstructGPT
+  lab: OpenAI
+  date: 2022-01
+  note: RLHF-tuned
+- name: ChatGPT
+  lab: OpenAI
+  date: 2022-11
+  note: chat goes mainstream
+- name: GPT-4
+  lab: OpenAI
+  date: 2023-03
+  note: next-word pretraining + RLHF
+  source: model-card
+- name: GPT-4o
+  lab: OpenAI
+  date: 2024-05
+  note: one end-to-end “omni” network
+  source: model-card
+- name: o1
+  lab: OpenAI
+  date: 2024-09
+  note: first reasoning model
+- name: o3
+  lab: OpenAI
+  date: 2025-04
+  note: reasoning + tools
+- name: GPT-5
+  lab: OpenAI
+  date: 2025-08
+  note: 'router: fast + reasoning model'
+  source: model-card
+- name: GPT-5.2
+  lab: OpenAI
+  date: 2025-12
+- name: GPT-5.5
+  lab: OpenAI
+  date: 2026-04
+- name: Claude
+  lab: Anthropic
+  date: 2023-03
+  note: constitutional AI
+- name: Claude 2
+  lab: Anthropic
+  date: 2023-07
+  note: 100K context
+- name: Claude 3
+  lab: Anthropic
+  date: 2024-03
+  note: Haiku · Sonnet · Opus
+- name: Claude 3.5 Sonnet
+  lab: Anthropic
+  date: 2024-06
+  note: artifacts, computer use
+- name: Claude 3.7 Sonnet
+  lab: Anthropic
+  date: 2025-02
+  note: hybrid reasoning
+- name: Claude 4
+  lab: Anthropic
+  date: 2025-05
+  note: hybrid reasoning; Opus at ASL-3
+  source: model-card
+- name: Claude Opus 4.5
+  lab: Anthropic
+  date: 2025-11
+- name: Claude Opus 4.6
+  lab: Anthropic
+  date: 2026-02
+- name: Claude Fable 5
+  lab: Anthropic
+  date: 2026-06
+  note: general use, extra safeguards
+  source: model-card
+- name: Claude Sonnet 5
+  lab: Anthropic
+  date: 2026-06
+- name: BERT
+  lab: Google
+  date: 2018-10
+  note: encoder-only
+- name: T5
+  lab: Google
+  date: 2019-10
+  note: text-to-text
+- name: PaLM
+  lab: Google
+  date: 2022-04
+  note: 540B · trained on Pathways
+  source: model-card
+- name: Gemini 1.0
+  lab: Google
+  date: 2023-12
+  note: Ultra · Pro · Nano
+  source: model-card
+- name: Gemini 1.5
+  lab: Google
+  date: 2024-02
+  note: sparse MoE · 10M-token context
+  source: model-card
+- name: Gemini 2.0
+  lab: Google
+  date: 2024-12
+  note: agentic
+- name: Gemini 2.5 Pro
+  lab: Google
+  date: 2025-03
+  note: thinking model
+- name: Gemini 3
+  lab: Google
+  date: 2025-11
+- name: Gemini 3.1 Pro
+  lab: Google
+  date: 2026-02
+  note: 1M context · text, image, audio, video in
+  source: model-card
+- name: LLaMA
+  lab: Meta
+  date: 2023-02
+  note: open weights era
+- name: Llama 2
+  lab: Meta
+  date: 2023-07
+  note: 7–70B · 2T tokens · RLHF chat
+  source: model-card
+- name: Llama 3
+  lab: Meta
+  date: 2024-04
+  note: 8B · 70B · 15T+ tokens
+  source: model-card
+- name: Llama 3.1
+  lab: Meta
+  date: 2024-07
+  note: 405B open
+- name: Llama 4
+  lab: Meta
+  date: 2025-04
+  note: MoE, 17B active · up to 10M context
+  source: model-card
+- name: DeepSeek-V2
+  lab: DeepSeek
+  date: 2024-05
+  note: MLA + MoE
+- name: DeepSeek-V3
+  lab: DeepSeek
+  date: 2024-12
+  note: 671B MoE, cheap
+- name: DeepSeek-R1
+  lab: DeepSeek
+  date: 2025-01
+  note: open reasoning
+- name: DeepSeek-V3.1
+  lab: DeepSeek
+  date: 2025-08
+  note: hybrid thinking
+- name: DeepSeek V4
+  lab: DeepSeek
+  date: 2026-04
+- name: Qwen
+  lab: Alibaba Qwen
+  date: 2023-08
+- name: Qwen2
+  lab: Alibaba Qwen
+  date: 2024-06
+- name: Qwen2.5
+  lab: Alibaba Qwen
+  date: 2024-09
+- name: Qwen3
+  lab: Alibaba Qwen
+  date: 2025-04
+  note: hybrid thinking
+- name: Qwen3.5
+  lab: Alibaba Qwen
+  date: 2026-02
+- name: Mistral 7B
+  lab: Mistral
+  date: 2023-09
+  note: small, open
+- name: Mixtral 8x7B
+  lab: Mistral
+  date: 2023-12
+  note: open sparse MoE
+- name: Mistral Large 2
+  lab: Mistral
+  date: 2024-07
+- name: Mistral Large 3
+  lab: Mistral
+  date: 2025-12
+- name: Grok-1
+  lab: xAI
+  date: 2023-11
+  note: 8K context
+  source: model-card
+- name: Grok 3
+  lab: xAI
+  date: 2025-02
+- name: Grok 4
+  lab: xAI
+  date: 2025-07
+- name: Jev
+  lab: TypeSafe AI
+  date: 2026-09
+  note: TypeSafe AI · hosted
+  date_label: Sep 2026
+edges:
+- from: Perceptron
+  to: Multilayer perceptron
+- from: Multilayer perceptron
+  to: CNN (LeNet / AlexNet)
+- from: Multilayer perceptron
+  to: RNN (unrolled)
+- from: Multilayer perceptron
+  to: Autoencoder
+- from: CNN (LeNet / AlexNet)
+  to: ResNet
+- from: CNN (LeNet / AlexNet)
+  to: U-Net
+- from: ResNet
+  to: Transformer
+- from: U-Net
+  to: Latent diffusion
+- from: CNN (LeNet / AlexNet)
+  to: Vision Transformer
+- from: RNN (unrolled)
+  to: LSTM
+- from: LSTM
+  to: GRU
+- from: LSTM
+  to: Seq2seq
+- from: Seq2seq
+  to: Attention (Q/K/V)
+- from: Attention (Q/K/V)
+  to: Transformer
+- from: LSTM
+  to: State-space models (Mamba)
+- from: Transformer
+  to: Vision Transformer
+- from: Mixture of experts
+  to: Mixtral 8x7B
+- from: Mixture of experts
+  to: DeepSeek-V2
+- from: Autoencoder
+  to: Variational autoencoder
+- from: Variational autoencoder
+  to: Latent diffusion
+- from: Diffusion model
+  to: Latent diffusion
+- from: word2vec
+  to: Pretrain, then fine-tune
+- from: Transformer
+  to: Pretrain, then fine-tune
+- from: Pretrain, then fine-tune
+  to: GPT-1
+- from: Pretrain, then fine-tune
+  to: BERT
+- from: GPT-1
+  to: GPT-2
+- from: GPT-2
+  to: GPT-3
+- from: Scaling laws
+  to: GPT-3
+- from: GPT-3
+  to: In-context learning
+- from: GPT-3
+  to: InstructGPT
+- from: RLHF
+  to: Instruction tuning + RLHF
+- from: Instruction tuning + RLHF
+  to: ChatGPT
+- from: InstructGPT
+  to: ChatGPT
+- from: Constitutional AI
+  to: Claude
+- from: Chinchilla scaling
+  to: LLaMA
+- from: Chain-of-thought
+  to: Reasoning via RL
+- from: Reasoning via RL
+  to: o1
+- from: Reasoning via RL
+  to: DeepSeek-R1
+- from: Decision models
+  to: Jev
