@@ -14,7 +14,7 @@ Print-ready reference posters by Jeremy Leipzig, PhD.
 
 [![Confusion matrix poster](confusion-matrix/dist/preview.png)](confusion-matrix/dist/confusion-matrix-36x24.png)
 
-Every rate, ratio and score a binary test yields, derived from four counts: TP, FN, FP, TN. Two sizes: 36×24 in and 24×18 in.
+A nicer looking version of the wikipedia confusion matrix figure. Two sizes: 36×24 in and 24×18 in.
 
 [PNG](confusion-matrix/dist/confusion-matrix-36x24.png) · PDF [36×24](confusion-matrix/dist/confusion-matrix-36x24.pdf) / [24×18](confusion-matrix/dist/confusion-matrix-24x18.pdf) · HTML [36×24](confusion-matrix/dist/confusion-matrix-36x24.html) / [24×18](confusion-matrix/dist/confusion-matrix-24x18.html) · [Details](confusion-matrix/README.md)
 
