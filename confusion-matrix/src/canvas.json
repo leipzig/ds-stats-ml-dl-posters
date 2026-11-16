@@ -1,0 +1,34 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-13T16:46:00Z"
+ },
+ "title": "Confusion Matrix Poster",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 3456,
+   "h": 2304,
+   "title": "Confusion matrix \u2014 36\u00d724 in poster"
+  },
+  "Small.dc.html": {
+   "x": 3536,
+   "y": 0,
+   "w": 2304,
+   "h": 1728,
+   "title": "Confusion matrix \u2014 24\u00d718 in poster"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Small.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

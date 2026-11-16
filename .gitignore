@@ -1,3 +1,23 @@
+# macOS
+.DS_Store
+
+# Node
 node_modules/
-build/
+npm-debug.log*
+
+# Python
 __pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build intermediates (finished outputs in dist/ are tracked)
+build/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Claude Code local settings
+.claude/settings.local.json

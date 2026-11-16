@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The confusion matrix poster</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#141413}a:hover{color:#4D4C48}
+</style>
+</helmet>
+<div style="width: 3456px; height: 2304px; box-sizing: border-box; padding: 107px 117px; background: #FAF9F5; color: #141413; font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 53px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-size: 101px; font-weight: 600; line-height: 1.1">The confusion matrix</h1>
+<p style="margin: 0; font-size: 35px; line-height: 1.4; color: #4D4C48">Every rate, ratio and score a binary test yields, derived from four counts: TP, FN, FP, TN.</p>
+</div>
+<aside style="flex: 0 1 1400px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 21px 29px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-size: 35px; font-weight: 600; line-height: 1.2">Type I vs. type II: <span style="font-style: italic; font-weight: 400">the boy who cried wolf</span></h2>
+<p style="margin: 0; font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 25px; line-height: 1.4; color: #3D3D3A">The villagers make both errors, in order. First they rush out for a wolf that isn’t there: a <strong>false positive (type I)</strong>. Later they ignore a wolf that is there: a <strong>false negative (type II)</strong>.</p>
+</aside>
+</div>
+<div style="display: grid; grid-template-columns: 80px repeat(5, minmax(0, 1fr)); grid-template-rows: 80px 240px 247px 247px repeat(3, 283px); gap: 13px">
+<div style="grid-column: 3 / 5; grid-row: 1; background: {{accent}}; border-radius: 19px; display: flex; align-items: center; justify-content: center; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-size: 40px; font-weight: 500; color: #141413">Predicted condition</div>
+<div style="grid-column: 1; grid-row: 3 / 5; background: {{accent}}; border-radius: 19px; display: flex; align-items: center; justify-content: center; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-size: 40px; font-weight: 500; color: #141413"><span style="writing-mode: vertical-rl; transform: rotate(180deg)">Actual condition</span></div>
+<div style="grid-column: 2; grid-row: 2; background: #E3DACC; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Total population</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“How many cases did I test in all?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">P + N</div>
+</div>
+<div style="grid-column: 3; grid-row: 2; background: #E3DACC; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Predicted positive</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">PP</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“How many did my test call positive?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">TP + FP</div>
+</div>
+<div style="grid-column: 4; grid-row: 2; background: #E3DACC; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Predicted negative</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">PN</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“How many did my test call negative?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">FN + TN</div>
+</div>
+<div style="grid-column: 5; grid-row: 2; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Informedness</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">BM</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; color: #4D4C48">bookmaker informedness</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“How much better than a coin flip is my test at telling cases apart?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">TPR + TNR − 1</div>
+</div>
+<div style="grid-column: 6; grid-row: 2; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Prevalence threshold</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">PT</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“The prevalence below which my positive calls quickly turn unreliable”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">(√(TPR·FPR) − FPR) / (TPR − FPR)</div>
+</div>
+<div style="grid-column: 2; grid-row: 3; background: #E3DACC; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Positive</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">P</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; color: #4D4C48">all actual positives</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“How many truly have the condition?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">TP + FN</div>
+</div>
+<div style="grid-column: 3; grid-row: 3; background: #BCD1CA; border-radius: 19px; padding: 29px 35px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-size: 48px; font-weight: 500; line-height: 1.15">True positive</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">TP</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 27px; line-height: 1.35; color: #4D4C48">hit · condition present, test positive</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“Real cases my test caught”</p>
+</div>
+<div style="grid-column: 4; grid-row: 3; background: #EBCECE; border-radius: 19px; padding: 29px 35px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-size: 48px; font-weight: 500; line-height: 1.15">False negative</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">FN</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 27px; line-height: 1.35; color: #4D4C48">miss, underestimation, type II error</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“Real cases my test missed”</p>
+</div>
+<div style="grid-column: 5; grid-row: 3; background: #CBCADB; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">True positive rate</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">TPR</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; color: #4D4C48">recall, sensitivity, probability of detection, hit rate, power</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“Of the real positives, what fraction did I catch?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">TP / P = 1 − FNR</div>
+</div>
+<div style="grid-column: 6; grid-row: 3; background: #CBCADB; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">False negative rate</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">FNR</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; color: #4D4C48">miss rate, type II error rate</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“Of the real positives, what fraction did I miss?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">FN / P = 1 − TPR</div>
+</div>
+<div style="grid-column: 2; grid-row: 4; background: #E3DACC; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Negative</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">N</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; color: #4D4C48">all actual negatives</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“How many truly lack the condition?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">FP + TN</div>
+</div>
+<div style="grid-column: 3; grid-row: 4; background: #EBCECE; border-radius: 19px; padding: 29px 35px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-size: 48px; font-weight: 500; line-height: 1.15">False positive</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">FP</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 27px; line-height: 1.35; color: #4D4C48">false alarm, overestimation, type I error</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“Healthy cases my test flagged by mistake”</p>
+</div>
+<div style="grid-column: 4; grid-row: 4; background: #BCD1CA; border-radius: 19px; padding: 29px 35px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-size: 48px; font-weight: 500; line-height: 1.15">True negative</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">TN</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 27px; line-height: 1.35; color: #4D4C48">correct rejection · condition absent, test negative</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“Healthy cases my test correctly cleared”</p>
+</div>
+<div style="grid-column: 5; grid-row: 4; background: #CBCADB; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">False positive rate</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">FPR</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; color: #4D4C48">probability of false alarm, fall-out, type I error rate</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“Of the real negatives, what fraction did I wrongly flag?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">FP / N = 1 − TNR</div>
+</div>
+<div style="grid-column: 6; grid-row: 4; background: #CBCADB; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">True negative rate</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">TNR</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; color: #4D4C48">specificity, selectivity</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“Of the real negatives, what fraction did I correctly clear?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">TN / N = 1 − FPR</div>
+</div>
+<div style="grid-column: 2; grid-row: 5; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Prevalence</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“How common is the condition in the group I tested?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">P / (P + N)</div>
+</div>
+<div style="grid-column: 3; grid-row: 5; background: #D5E1EE; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Positive predictive value</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">PPV</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; color: #4D4C48">precision</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“What fraction of my called positives are real?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">TP / PP = 1 − FDR</div>
+</div>
+<div style="grid-column: 4; grid-row: 5; background: #D5E1EE; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">False omission rate</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">FOR</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“What fraction of my called negatives are actually positive?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">FN / PN = 1 − NPV</div>
+</div>
+<div style="grid-column: 5; grid-row: 5; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Positive likelihood ratio</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">LR+</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“How much does a positive result raise the odds of the condition?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">TPR / FPR</div>
+</div>
+<div style="grid-column: 6; grid-row: 5; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Negative likelihood ratio</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">LR−</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“How much does a negative result lower the odds of the condition?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">FNR / TNR</div>
+</div>
+<div style="grid-column: 2; grid-row: 6; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Accuracy</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">ACC</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“What fraction of all my calls were right?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">(TP + TN) / (P + N)</div>
+</div>
+<div style="grid-column: 3; grid-row: 6; background: #D5E1EE; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">False discovery rate</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">FDR</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“What fraction of my called positives are false alarms?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">FP / PP = 1 − PPV</div>
+</div>
+<div style="grid-column: 4; grid-row: 6; background: #D5E1EE; border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Negative predictive value</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">NPV</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“What fraction of my called negatives are real?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">TN / PN = 1 − FOR</div>
+</div>
+<div style="grid-column: 5; grid-row: 6; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Markedness</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">MK</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; color: #4D4C48">deltaP (Δp)</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“How much better than chance do my calls predict the truth?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">PPV + NPV − 1</div>
+</div>
+<div style="grid-column: 6; grid-row: 6; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Diagnostic odds ratio</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">DOR</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“How much likelier is a positive call in real cases than in healthy ones?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">LR+ / LR− = (TP·TN) / (FP·FN)</div>
+</div>
+<div style="grid-column: 2; grid-row: 7; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Balanced accuracy</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">BA</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“My accuracy if positives and negatives were equally common”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">(TPR + TNR) / 2</div>
+</div>
+<div style="grid-column: 3; grid-row: 7; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">F1 score</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">F1</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; color: #4D4C48">harmonic mean of precision and recall</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“One score balancing catching real positives against crying wolf”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">2TP / (2TP + FP + FN)</div>
+</div>
+<div style="grid-column: 4; grid-row: 7; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Fowlkes–Mallows index</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">FM</span>
+</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“A geometric blend of “are my calls real?” and “did I catch them?””</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">√(PPV · TPR)</div>
+</div>
+<div style="grid-column: 5; grid-row: 7; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Matthews correlation coefficient</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">MCC</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; color: #4D4C48">phi coefficient</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“How well do my calls correlate with the truth, from −1 to +1?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">√(TPR·TNR·PPV·NPV) − √(FNR·FPR·FOR·FDR)</div>
+</div>
+<div style="grid-column: 6; grid-row: 7; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.18); border-radius: 19px; padding: 24px 27px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap">
+<span style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 29px; font-weight: 600; line-height: 1.25">Threat score</span>
+<span style="font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 21px; font-weight: 600; padding: 3px 11px; border-radius: 5px; background: rgba(20,20,19,0.09)">TS</span>
+</div>
+<div style="font-family: &quot;Source Sans 3&quot;, system-ui, Helvetica, Arial, sans-serif; font-size: 21px; line-height: 1.35; color: #4D4C48">critical success index (CSI), Jaccard index</div>
+<p style="margin: 5px 0 0; font-family: &quot;Source Serif 4&quot;, Georgia, &quot;Times New Roman&quot;, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #3D3D3A">“Of everything real or called positive, what fraction did I get right?”</p>
+<div style="margin-top: auto; font-family: &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace; font-size: 24px; font-weight: 500; line-height: 1.35">TP / (TP + FN + FP)</div>
+</div>
+</div>
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 53px; font-size: 24px; line-height: 1.4; color: #4D4C48">
+<div style="display: flex; flex-wrap: wrap; column-gap: 37px; row-gap: 11px; color: #3D3D3A">
+<div style="display: flex; align-items: center; gap: 11px"><span style="width: 27px; height: 27px; border-radius: 5px; background: #BCD1CA; flex-shrink: 0"></span><span>Correct outcome</span></div>
+<div style="display: flex; align-items: center; gap: 11px"><span style="width: 27px; height: 27px; border-radius: 5px; background: #EBCECE; flex-shrink: 0"></span><span>Error</span></div>
+<div style="display: flex; align-items: center; gap: 11px"><span style="width: 27px; height: 27px; border-radius: 5px; background: #E3DACC; flex-shrink: 0"></span><span>Totals</span></div>
+<div style="display: flex; align-items: center; gap: 11px"><span style="width: 27px; height: 27px; border-radius: 5px; background: #CBCADB; flex-shrink: 0"></span><span>Rates across a true condition</span></div>
+<div style="display: flex; align-items: center; gap: 11px"><span style="width: 27px; height: 27px; border-radius: 5px; background: #D5E1EE; flex-shrink: 0"></span><span>Rates across a test result</span></div>
+<div style="display: flex; align-items: center; gap: 11px"><span style="width: 27px; height: 27px; border-radius: 5px; background: #FFFFFF; border: 1px solid rgba(31,30,29,0.3); flex-shrink: 0"></span><span>Whole-table metrics</span></div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 3px; text-align: right; flex-shrink: 0">
+<span>P, N = actual positives, negatives · PP, PN = predicted positives, negatives · each rate’s complement is 1 minus it</span>
+<span>Adapted from Wikipedia, “Positive and negative predictive values” (CC BY-SA 4.0)</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D97757","options":["#D97757","#E3DACC","#6A9BCC","#BCD1CA"]},"$preview":{"width":3456,"height":2304}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#D97757' };
+}
+}
+</script>
+</body>
+</html>

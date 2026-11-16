@@ -2,9 +2,9 @@
 """Build the poster from data/poster.yaml.
 
 Outputs (in dist/):
-  poster.html      standalone page (open in any browser; print or host on GitHub Pages)
-  poster.dc.html   the same poster as a Claude Design canvas artboard
-Then `node src/render.mjs` turns poster.html into PNG and PDF.
+  nn-architectures.html      standalone page (open in any browser; print or host on GitHub Pages)
+  nn-architectures.dc.html   the same poster as a Claude Design canvas artboard
+Then `node src/render.mjs` turns nn-architectures.html into PNG and PDF.
 
 Card heights are measured in a headless browser (`node src/measure.mjs`) so the
 packing is tight; pass --no-measure to fall back to text-length estimates.
@@ -336,10 +336,10 @@ def main():
 
     body, W, H = build(data, heights)
     title = data["title"]
-    open(os.path.join(args.out, "poster.html"), "w").write(standalone(body, title))
-    open(os.path.join(args.out, "poster.dc.html"), "w").write(design_canvas(body, title, W, H))
+    open(os.path.join(args.out, "nn-architectures.html"), "w").write(standalone(body, title))
+    open(os.path.join(args.out, "nn-architectures.dc.html"), "w").write(design_canvas(body, title, W, H))
     json.dump({"width": W, "height": H}, open(os.path.join(build_dir, "size.json"), "w"))
-    print(f"wrote dist/poster.html and dist/poster.dc.html ({W} x {H} px)")
+    print(f"wrote dist/nn-architectures.html and dist/nn-architectures.dc.html ({W} x {H} px)")
 
 
 if __name__ == "__main__":
