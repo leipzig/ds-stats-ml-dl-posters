@@ -1,0 +1,26 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-20T02:24:58Z"
+ },
+ "title": "Statistical plots field guide poster",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2304,
+   "h": 3456,
+   "title": "Poster 24 \u00d7 36 in"
+  }
+ },
+ "order": [
+  "Main.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

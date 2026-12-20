@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Statistical plots field guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f5f99}a:hover{color:#17171a}
+[style*="JetBrains Mono"] { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+</style>
+</helmet>
+<div style="width: 2304px; height: 3456px; box-sizing: border-box; padding: 56px 60px 48px; background: #f7f6f1; font-family: Inter, sans-serif; color: #17171a; display: flex; flex-direction: column; gap: 26px; overflow: hidden">
+<header style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 20px; border-bottom: 3px solid #17171a">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 100px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap">A field guide to statistical plots</h1>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 40px">
+<div style="font-size: 30px; line-height: 1.3; color: #3a3a40">38 evaluation and diagnostic plots: when to use each, and how to draw it in ggplot2</div>
+<div style="display: grid; grid-template-columns: repeat(3, auto); gap: 8px 28px; flex: none">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 18px; height: 18px; border-radius: 4px; background: #1f5f99; flex: none"></span><span style="font-size: 17px; color: #2a2a2e">Classifier performance</span></div><div style="display: flex; align-items: center; gap: 10px"><span style="width: 18px; height: 18px; border-radius: 4px; background: #127a73; flex: none"></span><span style="font-size: 17px; color: #2a2a2e">Diagnostic &amp; clinical utility</span></div><div style="display: flex; align-items: center; gap: 10px"><span style="width: 18px; height: 18px; border-radius: 4px; background: #6b4597; flex: none"></span><span style="font-size: 17px; color: #2a2a2e">Model development &amp; interpretation</span></div><div style="display: flex; align-items: center; gap: 10px"><span style="width: 18px; height: 18px; border-radius: 4px; background: #b3541e; flex: none"></span><span style="font-size: 17px; color: #2a2a2e">Omics &amp; hypothesis testing</span></div><div style="display: flex; align-items: center; gap: 10px"><span style="width: 18px; height: 18px; border-radius: 4px; background: #2f7a3c; flex: none"></span><span style="font-size: 17px; color: #2a2a2e">Regression &amp; method comparison</span></div><div style="display: flex; align-items: center; gap: 10px"><span style="width: 18px; height: 18px; border-radius: 4px; background: #a3324f; flex: none"></span><span style="font-size: 17px; color: #2a2a2e">Survival, meta-analysis &amp; clustering</span></div>
+</div>
+</div>
+</header>
+<main style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 26px; min-height: 0">
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #1f5f99; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/a463214bab70f744183bb58634b63ec7" alt="ROC curve example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">ROC curve</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1f5f99">Classifier performance</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Compare how well models rank cases across all thresholds, when classes are near balanced or prevalence will change.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">roc: fpr, tpr per threshold, one set per model</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(roc, aes(fpr, tpr, colour = model)) +
+  geom_path() +
+  geom_abline(linetype = 2) +
+  coord_equal()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #1f5f99; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/8e58bc34c17f737a937091c1262533f0" alt="Precision–recall curve example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Precision–recall curve</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1f5f99">Classifier performance</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Default for imbalanced data: how many positive calls are real. Report average precision next to prevalence.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">pr: recall, precision per threshold; prev = prevalence</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(pr, aes(recall, precision, colour = model)) +
+  geom_step() +
+  geom_hline(yintercept = prev, linetype = 2) +
+  ylim(0, 1)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #1f5f99; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/d00b742f82cfd1eaf321906395ddd305" alt="Precision–recall–gain example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Precision–recall–gain</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1f5f99">Classifier performance</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">PR analysis where you need a valid area under the curve and safe interpolation (Flach &amp; Kull 2015).</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">gain(x) = (x − prev) / ((1 − prev) · x), keep &gt;= 0</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(prg, aes(recall_gain, precision_gain)) +
+  geom_path() +
+  coord_equal(xlim = c(0, 1), ylim = c(0, 1))</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #1f5f99; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/70f5de077e26b653ebad191501f166a4" alt="DET curve example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">DET curve</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1f5f99">Classifier performance</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Compare strong classifiers whose ROC curves crowd the top-left corner; probit axes spread them apart.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">det: fpr, fnr = 1 − tpr (drop 0 and 1)</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(det, aes(qnorm(fpr), qnorm(fnr))) +
+  geom_path() +
+  labs(x = &quot;FPR (probit)&quot;, y = &quot;FNR (probit)&quot;)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #1f5f99; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/923ca1ea6a433d043d3fb13fb2216863" alt="Threshold plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Threshold plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1f5f99">Classifier performance</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Pick an operating cutoff by watching precision, recall and F1 trade off. Tune on validation, not test, data.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">thr: threshold, metric, value (long format)</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(thr, aes(threshold, value, colour = metric)) +
+  geom_line()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #1f5f99; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/8d3ee49a6b65781eef93ec80757266a3" alt="Confusion matrix example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Confusion matrix</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1f5f99">Classifier performance</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Report results at one chosen threshold, especially multiclass: shows which classes get confused.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">cm &lt;- dplyr::count(d, truth, predicted)</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(cm, aes(predicted, truth, fill = n)) +
+  geom_tile() +
+  geom_text(aes(label = n)) +
+  scale_fill_gradient(low = &quot;white&quot;, high = &quot;steelblue&quot;)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #1f5f99; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/32ccffcf680605c764c064184e5ded63" alt="Calibration plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Calibration plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1f5f99">Classifier performance</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">When predicted probabilities drive decisions or risk scores: do they match observed event rates?</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">df: prob (predicted), y (0/1 outcome)</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(df, aes(prob, y)) +
+  geom_smooth(method = &quot;loess&quot;) +
+  geom_abline(linetype = 2) +
+  coord_equal(xlim = c(0, 1), ylim = c(0, 1))</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #1f5f99; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/887ed1ad9af7a66b0ad5f4a8cb6282ec" alt="KS plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">KS plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1f5f99">Classifier performance</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Quick look at how well a score separates two classes; the largest vertical gap is the KS statistic.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">df: score, class (one row per case)</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(df, aes(score, colour = class)) +
+  stat_ecdf()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #1f5f99; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/27e8dbee64136f214b9b532782cdc8d1" alt="Cumulative gains example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Cumulative gains</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1f5f99">Classifier performance</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Screening and triage: what share of positives you catch by working the top x% of a ranked list.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">sort by score desc; frac_captured = cumsum(y) / sum(y)</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(gain, aes(frac_screened, frac_captured)) +
+  geom_line() +
+  geom_abline(linetype = 2)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #1f5f99; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/76b0b3a5fec6665e80fa5f7063f6f496" alt="Lift chart example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Lift chart</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1f5f99">Classifier performance</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Same question as gains, read as enrichment over random selection at each depth of the list.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">lift = frac_captured / frac_screened</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(gain, aes(frac_screened, lift)) +
+  geom_line() +
+  geom_hline(yintercept = 1, linetype = 2)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #1f5f99; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/18097a3900ef70fd217c03a835ed7dc1" alt="Cost curve example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Cost curve</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1f5f99">Classifier performance</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">When costs or class ratios are uncertain: expected cost over all operating conditions; the dual of ROC.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">each ROC point is a line; the lower envelope is the curve</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(roc_pts) +
+  geom_abline(aes(intercept = fpr, slope = 1 - tpr - fpr),
+              alpha = 0.3) +
+  xlim(0, 1) + ylim(0, 0.5)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #127a73; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/3994cb1258dc2fe8b496ca85cbe58cc4" alt="PPV / NPV vs prevalence example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">PPV / NPV vs prevalence</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #127a73">Diagnostic &amp; clinical</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Moving a test between populations (screening vs referral): predictive values shift with prevalence.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">PPV = se·p / (se·p + (1 − sp)(1 − p)), long format</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(pv, aes(prevalence, value, colour = metric)) +
+  geom_line() +
+  scale_x_log10()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #127a73; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/26c9bcd3f0ef70841c5c47f6b3a7a37f" alt="Decision curve example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Decision curve</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #127a73">Diagnostic &amp; clinical</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Is a clinical model worth using? Net benefit vs treat-all and treat-none across risk thresholds.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">NB = TP/n − FP/n · pt/(1 − pt), long format</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(dca, aes(threshold, net_benefit,
+                colour = strategy)) +
+  geom_line() +
+  coord_cartesian(ylim = c(-0.02, NA))</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #6b4597; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/d6599c064ea72f20536e67c57b746467" alt="Learning curve example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Learning curve</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6b4597">Model development</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Will more data or a bigger model help? A persistent gap between curves means overfitting.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">lc: n, set, score, lo, hi (CV mean and band)</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(lc, aes(n, score, colour = set, fill = set)) +
+  geom_ribbon(aes(ymin = lo, ymax = hi),
+              alpha = 0.2, colour = NA) +
+  geom_line()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #6b4597; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/7a2e5c1e8d9ad44d4bb802db5bf60714" alt="Validation curve example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Validation curve</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6b4597">Model development</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Tuning one hyperparameter: where the validation score peaks before the model starts to overfit.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">vc: param, set, score</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(vc, aes(param, score, colour = set)) +
+  geom_line() + geom_point() +
+  scale_x_log10()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #6b4597; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/7704b54abdd82af359b45f581a214c9e" alt="SHAP summary example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">SHAP summary</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6b4597">Model interpretation</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Explain a black-box model: which features matter and in which direction, sample by sample.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">shap: feature, shap, value (scaled feature value)</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(shap, aes(shap, reorder(feature, abs(shap)),
+                 colour = value)) +
+  geom_jitter(height = 0.2, size = 0.5) +
+  scale_colour_viridis_c()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #6b4597; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/a5388e43609308d6bc3dc8ae712b8599" alt="Partial dependence / ICE example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Partial dependence / ICE</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6b4597">Model interpretation</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">How predictions change with one feature; individual lines reveal variation the average hides.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">ice: id, x, yhat (predictions over a grid of x)</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(ice, aes(x, yhat)) +
+  geom_line(aes(group = id), alpha = 0.15) +
+  stat_summary(fun = mean, geom = &quot;line&quot;,
+               linewidth = 1.2)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #b3541e; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/2d766ec400f0a46dc8f242d21a93b03f" alt="Volcano plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Volcano plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b3541e">Differential expression</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Differential expression or any many-test screen: effect size and significance in one view.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">de: log2fc, padj, sig (up / down / ns)</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(de, aes(log2fc, -log10(padj), colour = sig)) +
+  geom_point(size = 0.5) +
+  geom_hline(yintercept = -log10(0.05), linetype = 2) +
+  geom_vline(xintercept = c(-1, 1), linetype = 2) +
+  scale_colour_manual(values = c(&quot;blue&quot;, &quot;grey&quot;, &quot;red&quot;))</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #b3541e; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/48d750e9721db6c07ec5e2f560bef4b6" alt="MA plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">MA plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b3541e">Differential expression</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Check DE results for intensity-dependent bias: fold change against mean expression.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">de: base_mean, log2fc (shrunken), sig</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(de, aes(log10(base_mean), log2fc, colour = sig)) +
+  geom_point(size = 0.5) +
+  geom_hline(yintercept = 0) +
+  scale_colour_manual(values = c(&quot;blue&quot;, &quot;grey&quot;, &quot;red&quot;))</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #b3541e; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/9923d4fc25aba108d0b5b87068ba51d5" alt="P-value histogram example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">P-value histogram</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b3541e">Hypothesis testing</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Sanity check before trusting FDR: expect a flat floor plus a spike near zero.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">de: pvalue (raw, all tests)</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(de, aes(pvalue)) +
+  geom_histogram(binwidth = 0.025, boundary = 0)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #b3541e; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/77533923b809d40262b4e64185664b40" alt="QQ plot of p-values example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">QQ plot of p-values</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b3541e">GWAS</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">GWAS or any large set of tests: separate genomic inflation (λGC) from real signal in the tail.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">gwas: p</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(gwas, aes(-log10(ppoints(length(p))),
+                 -log10(sort(p)))) +
+  geom_point(size = 0.5) +
+  geom_abline(colour = &quot;red&quot;)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #b3541e; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/62103dee981bc74bdbc03aee72aad884" alt="Manhattan plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Manhattan plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b3541e">GWAS</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Locate association peaks along the genome; the dashed line is genome-wide significance.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">gwas: chr, pos_cum (pos + chromosome offset), p</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(gwas, aes(pos_cum, -log10(p),
+                 colour = chr %% 2 == 0)) +
+  geom_point(size = 0.4) +
+  geom_hline(yintercept = -log10(5e-8), linetype = 2)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #b3541e; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/c104a4b631d7dbeaa7a3dd4f63e9a1c3" alt="Clustered heatmap example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Clustered heatmap</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b3541e">Omics</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Show co-varying genes and sample groups at once. Scale rows; choose distance and linkage on purpose.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">long: gene, sample, z; levels ordered by hclust()$order</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(long, aes(sample, gene, fill = z)) +
+  geom_tile() +
+  scale_fill_gradient2(low = &quot;blue&quot;, high = &quot;red&quot;)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #b3541e; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/7658c4f542d0b4fb002ad75ae55428e1" alt="PCA scores plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">PCA scores plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b3541e">Dimensionality reduction</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">First look at any omics matrix: batch effects, outliers and the main group structure.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">x_pca: samples × features matrix; group</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">pc &lt;- prcomp(x_pca, scale. = TRUE)
+ggplot(data.frame(pc$x, group),
+       aes(PC1, PC2, colour = group)) +
+  geom_point()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #b3541e; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/2401d06e018b7200babbc54ad1440dc5" alt="Scree plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Scree plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b3541e">Dimensionality reduction</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Decide how many principal components carry signal before you use them downstream.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">pc from prcomp()</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ve &lt;- pc$sdev^2 / sum(pc$sdev^2)
+ggplot(data.frame(pc = 1:10, ve = ve[1:10]),
+       aes(pc, ve)) +
+  geom_col() + geom_line() + geom_point()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #b3541e; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/eb8754c841850d8f9d411cb65cf2a871" alt="UMAP / t-SNE example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">UMAP / t-SNE</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b3541e">Dimensionality reduction</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Show clusters in single-cell or other high-dimensional data. Gaps and sizes between clusters mean little.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">emb: UMAP1, UMAP2 from uwot::umap(), cluster</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(emb, aes(UMAP1, UMAP2, colour = cluster)) +
+  geom_point(size = 0.3) +
+  coord_equal() + theme_void()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #b3541e; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/8f9e81d4c88a866127b699c3576e8bf7" alt="GSEA enrichment plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">GSEA enrichment plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b3541e">Pathway analysis</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Show where a gene set concentrates in a ranked list; report NES and FDR with it.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">es: rank, running_es; hits: rank of set members</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(es, aes(rank, running_es)) +
+  geom_line(colour = &quot;darkgreen&quot;) +
+  geom_hline(yintercept = 0) +
+  geom_rug(data = hits, aes(rank), inherit.aes = FALSE)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #b3541e; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/2672f4b5ffb8520355a7ffe583133d77" alt="Enrichment dot plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Enrichment dot plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b3541e">Pathway analysis</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Summarize the top enriched pathways: dot size is gene count, colour is adjusted p.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">enr: term, gene_ratio, count, padj</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(enr, aes(gene_ratio, reorder(term, gene_ratio),
+                size = count, colour = -log10(padj))) +
+  geom_point()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #2f7a3c; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/322019f9e46044d200870d69a71f7d45" alt="Residuals vs fitted example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Residuals vs fitted</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2f7a3c">Regression diagnostics</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">First check for any linear model: a curve means a missing term, a funnel means unequal variance.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">d_reg: x, y</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">aug &lt;- broom::augment(lm(y ~ x, data = d_reg))
+ggplot(aug, aes(.fitted, .resid)) +
+  geom_point() + geom_smooth(se = FALSE) +
+  geom_hline(yintercept = 0, linetype = 2)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #2f7a3c; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/3ef0e4aedd368ae063cdbc30af06fe2e" alt="Normal Q-Q plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Normal Q-Q plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2f7a3c">Regression diagnostics</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Do residuals, or any sample, follow the assumed distribution? Watch the tails.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">aug from broom::augment(), as above</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(aug, aes(sample = .std.resid)) +
+  stat_qq() +
+  stat_qq_line()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #2f7a3c; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/72074fbfb56f74675ee86d9a673c28eb" alt="Scale-location plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Scale-location plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2f7a3c">Regression diagnostics</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Check constant variance: a rising trend means the spread grows with the fitted value.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">aug from broom::augment(), as above</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(aug, aes(.fitted, sqrt(abs(.std.resid)))) +
+  geom_point() +
+  geom_smooth(se = FALSE)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #2f7a3c; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/a4ce8e6d1145d2e382988e71acec23a0" alt="Residuals vs leverage example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Residuals vs leverage</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2f7a3c">Regression diagnostics</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Find influential observations that pull the fit; point size shows Cook&#x27;s distance.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">aug from broom::augment(), as above</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(aug, aes(.hat, .std.resid, size = .cooksd)) +
+  geom_point(alpha = 0.6) +
+  geom_hline(yintercept = c(-2, 2), linetype = 2)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #2f7a3c; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/64a0e21c6b587b1687115758e024e508" alt="Bland–Altman plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Bland–Altman plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2f7a3c">Method comparison</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Compare two measurement methods: bias and limits of agreement. Correlation is not agreement.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">d_ba: a, b (same samples, two methods)</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ba &lt;- transform(d_ba, avg = (a + b) / 2, diff = a - b)
+loa &lt;- mean(ba$diff) + c(-1.96, 0, 1.96) * sd(ba$diff)
+ggplot(ba, aes(avg, diff)) +
+  geom_point() +
+  geom_hline(yintercept = loa, linetype = c(2, 1, 2))</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #a3324f; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/d8fa670beec9a0d0dbc0cdc83b654ee0" alt="Kaplan–Meier curve example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Kaplan–Meier curve</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a3324f">Survival</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Time-to-event outcomes with censoring, by group. Add a number-at-risk table for publication.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">d_km: time, status (1 = event), arm</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">km &lt;- survfit(Surv(time, status) ~ arm, data = d_km)
+ggplot(broom::tidy(km),
+       aes(time, estimate, colour = strata)) +
+  geom_step() +
+  ylim(0, 1)</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #a3324f; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/95e31735e5e1a9e8a4543840e9ce8903" alt="Forest plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Forest plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a3324f">Meta-analysis</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Effect estimates with confidence intervals across studies or subgroups; log scale for ratios.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">fp: study, est, lo, hi</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(fp, aes(est, study, xmin = lo, xmax = hi)) +
+  geom_pointrange() +
+  geom_vline(xintercept = 1, linetype = 2) +
+  scale_x_log10()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #a3324f; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/a18583f79ed830629e3866f28a451fa2" alt="Funnel plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Funnel plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a3324f">Meta-analysis</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Check a meta-analysis for small-study effects or publication bias; look for asymmetry.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">meta: est (log OR), se; pooled estimate</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">ggplot(meta, aes(est, se)) +
+  geom_point() +
+  geom_vline(xintercept = pooled, linetype = 2) +
+  scale_y_reverse()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #a3324f; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/2eb6322d98fe85e98e0b831f25d7fb6c" alt="Elbow plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Elbow plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a3324f">Clustering</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Pick k for k-means. Pair it with a silhouette plot, since the elbow is often ambiguous.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">x_km: numeric matrix</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">wss &lt;- sapply(1:10, \(k)
+  kmeans(x_km, k, nstart = 10)$tot.withinss)
+ggplot(data.frame(k = 1:10, wss), aes(k, wss)) +
+  geom_line() + geom_point()</pre>
+</div>
+</article>
+<article style="background: #ffffff; border: 1px solid #dcdad2; border-top: 5px solid #a3324f; border-radius: 10px; padding: 12px 14px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; box-sizing: border-box">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/e5d16a7e035e78bc969d99ee0619dea8" alt="Silhouette plot example" style="width: 187px; height: 140px; flex: none; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1; color: #17171a">Silhouette plot</div>
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a3324f">Clustering</div>
+<div style="font-size: 15px; line-height: 1.32; color: #2a2a2e">Judge cluster quality: wide bars are well separated, negative bars are likely misassigned.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.3; color: #5d5d63">x_km: matrix; cl &lt;- kmeans(x_km, 4)$cluster</div>
+<pre style="margin: 0; background: #f3f2ec; border-radius: 6px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.36; color: #1c1c20; white-space: pre; overflow: hidden">s &lt;- data.frame(cluster::silhouette(cl, dist(x_km))[, 1:3])
+s &lt;- s[order(s$cluster, -s$sil_width), ]
+ggplot(s, aes(seq_along(sil_width), sil_width,
+              fill = factor(cluster))) +
+  geom_col(width = 1) + coord_flip()</pre>
+</div>
+</article>
+<article style="grid-column: span 2; background: #17171a; color: #f3f2ec; border-radius: 10px; padding: 22px 26px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">Reading the cards</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; font-size: 15px; line-height: 1.4">
+<div><b>Grey line:</b> the data frame each snippet expects. Column names are the ones the code uses, so rename yours or edit the <code style="font-family: 'JetBrains Mono', monospace">aes()</code>.</div>
+<div><b>Packages:</b> ggplot2 throughout, plus broom (model and survival tidying), survival and cluster where named. No ggplot extensions needed.</div>
+<div><b>Imbalanced classes:</b> lead with precision–recall and report prevalence; ROC alone looks optimistic when negatives dominate.</div>
+<div><b>Purpose-built options:</b> pROC, EnhancedVolcano, qqman, ComplexHeatmap, survminer, enrichplot and dcurves add labels and tables on top of these basics.</div>
+</div>
+</article>
+</main>
+<footer style="display: flex; justify-content: space-between; gap: 32px; font-size: 16px; color: #4a4a50">
+<div>Every thumbnail was drawn by running the code on its card against simulated data (R 4.3, ggplot2 3.4.4, theme_minimal, legends hidden).</div>
+<div style="font-weight: 600; color: #17171a; flex: none">Jeremy Leipzig, PhD</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2304,"height":3456}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
